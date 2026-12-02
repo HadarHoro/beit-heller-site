@@ -4,6 +4,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from '../vendor/meshopt/meshopt_decoder.module.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const SKY_URL = 'assets/sky/kloofendal_puresky_2k.webp';   // Poly Haven, CC0
 const SURROUNDINGS_URL = 'assets/models/surroundings.glb'; // OpenStreetMap-based massing (ODbL)
@@ -11,8 +16,11 @@ const SURROUNDINGS_URL = 'assets/models/surroundings.glb'; // OpenStreetMap-base
 // The opening view of the building: the curved facade from the street.
 const BUILDING_VIEW = { position: [95, 18, -85], target: [20, 21, 7], fov: 33, mobileDistance: 1.35 };
 
+// Interior finishes of the office floors (by source material name).
+const INTERIOR = /^R3 F0|chalk plaster|light oak|terrazzo|opal luminaire|mineral plaster|oak furniture|upholstery/i;
+
 const LOOKS = {
-  day:     { sunColor: 0xfff4e6, sun: 3.2, sunDir: [0.55, 0.75, 0.35], sky: 1.0,  env: 1.0,  exposure: 0.95, fog: 0xC9D6E0 },
+  day:     { sunColor: 0xfff1de, sun: 3.4, sunDir: [-0.35, 0.7, -0.75], sky: 1.0,  env: 0.9,  exposure: 0.85, fog: 0xC9D6E0 },
   golden:  { sunColor: 0xffcf9a, sun: 2.8, sunDir: [-0.7, 0.35, 0.6], sky: 0.8, env: 0.8, exposure: 1.0,  fog: 0xD8CFC4 },
   evening: { sunColor: 0x8fa6d1, sun: 0.25, sunDir: [-0.4, 0.6, -0.7], sky: 0.1, env: 0.18, exposure: 1.1, fog: 0x1E2731 }
 };
@@ -50,7 +58,7 @@ export function createViewer(container, { onStatus } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.AgXToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
@@ -71,6 +79,20 @@ export function createViewer(container, { onStatus } = {}) {
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.screenSpacePanning = true;
 
+  // Post-processing: ambient occlusion for depth in corners and under balconies,
+  // a soft bloom for the evening glow, and multisampled anti-aliasing.
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+  composer.addPass(new RenderPass(scene, camera));
+  const ao = new GTAOPass(scene, camera, 1, 1);
+  ao.output = GTAOPass.OUTPUT.Default;
+  ao.blendIntensity = 0.85;
+  ao.enabled = !small;
+  composer.addPass(ao);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.5, 0.9);
+  bloom.enabled = false;
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
   const hemi = new THREE.HemisphereLight(0xdfe9f3, 0x8c8577, 0.35);
   const sun = new THREE.DirectionalLight(0xffffff, 3);
   sun.castShadow = true;
@@ -81,8 +103,10 @@ export function createViewer(container, { onStatus } = {}) {
   scene.add(hemi, sun, sun.target);
 
   // Evening: warm light inside the office floors so the glazing glows.
-  const interiorLights = [9.5, 13.6, 17.6, 21.7, 25.8, 29.9, 34].map(y => {
-    const light = new THREE.PointLight(0xffc27a, 0, 22, 1.8);
+  const interiorMaterials = [];
+  const warm = new THREE.Color(0xffd7a8);
+  const interiorLights = [11.5, 19.6, 27.8].map(y => {
+    const light = new THREE.PointLight(0xffc27a, 0, 30, 2);
     light.position.set(22, y, 8);
     scene.add(light);
     return light;
@@ -109,8 +133,10 @@ export function createViewer(container, { onStatus } = {}) {
       for (const m of mats) {
         if (!m) continue;
         if (m.map) m.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        // Glass: keep reflections strong so the facade reads as glazing rather than grey panels.
-        if (m.transmission > 0 || (m.transparent && m.opacity < 0.6)) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness ?? 0.1, 0.08); }
+        // Facade glass: clearer and less mirror-like, so the furnished floors read through it.
+        if (m.transmission > 0.9) { m.color.lerp(new THREE.Color(0xdde8ea), 0.55); m.envMapIntensity = 0.75; m.roughness = Math.min(m.roughness, 0.05); }
+        // Interior finishes glow warmly in the evening look.
+        if (INTERIOR.test(m.name) && !m.userData.glow) { m.userData.glow = true; interiorMaterials.push(m); }
       }
     });
     return root;
@@ -163,7 +189,11 @@ export function createViewer(container, { onStatus } = {}) {
     scene.fog = mode === 'building' ? new THREE.Fog(l.fog, 350, 1400) : null;
     if (scene.fog && look === 'evening') scene.fog.color.set(0x1E2731);
     ground.material.color.set(look === 'evening' ? 0x2A333A : 0xE4E1D8);
-    for (const light of interiorLights) light.intensity = look === 'evening' && mode === 'building' ? 420 : 0;
+    bloom.enabled = look === 'evening' && mode === 'building';
+    if (ao.enabled) ao.updateGtaoMaterial({ radius: mode === 'building' ? 1.2 : 0.5, distanceExponent: 1, thickness: 1, scale: 1 });
+    for (const light of interiorLights) light.intensity = look === 'evening' && mode === 'building' ? 160 : 0;
+    const glow = look === 'evening' && mode === 'building';
+    for (const m of interiorMaterials) { m.emissive.copy(glow ? warm : new THREE.Color(0)).multiply(glow ? m.color : warm); m.emissiveIntensity = glow ? 0.55 : 0; }
     placeSun();
     dirty = true;
   }
@@ -229,7 +259,7 @@ export function createViewer(container, { onStatus } = {}) {
   function resize() {
     const w = container.clientWidth, h = container.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true;
+    renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true;
   }
   new ResizeObserver(resize).observe(container);
   controls.addEventListener('change', () => { dirty = true; });
@@ -239,7 +269,7 @@ export function createViewer(container, { onStatus } = {}) {
   renderer.setAnimationLoop(() => {
     if (!visible) return;
     controls.update();
-    if (dirty) { renderer.render(scene, camera); dirty = false; }
+    if (dirty) { composer.render(); dirty = false; }
   });
 
   setLook(look); resize();
