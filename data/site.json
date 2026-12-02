@@ -1,0 +1,96 @@
+{
+  "_note": "פרטי הפרויקט. שדה ריק מוצג באתר כ-[__] עד שימולא.",
+  "developer": "",
+  "address": "",
+  "city": "רחובות",
+  "phone": "",
+  "whatsapp": "",
+  "email": "",
+  "mapUrl": "",
+  "travel": [
+    { "label": "תחנת רכבת", "value": "" },
+    { "label": "כביש ראשי", "value": "" },
+    { "label": "חניה בבניין", "value": "4 מפלסים" }
+  ],
+  "sampleData": true,
+  "floors": [
+    {
+      "id": "office-07", "label": "קומה 07", "kind": "משרדים",
+      "model": "assets/models/office-07.glb", "image": "assets/img/office-floor-07-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "office-06", "label": "קומה 06", "kind": "משרדים",
+      "model": "assets/models/office-06.glb", "image": "assets/img/office-floor-03-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "office-05", "label": "קומה 05", "kind": "משרדים",
+      "model": "assets/models/office-05.glb", "image": "assets/img/office-floor-03-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "office-04", "label": "קומה 04", "kind": "משרדים",
+      "model": "assets/models/office-04.glb", "image": "assets/img/office-floor-03-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "office-03", "label": "קומה 03", "kind": "משרדים",
+      "model": "assets/models/office-03.glb", "image": "assets/img/office-floor-03-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "office-02", "label": "קומה 02", "kind": "משרדים",
+      "model": "assets/models/office-02.glb", "image": "assets/img/office-floor-02-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "office-01", "label": "קומה 01", "kind": "משרדים",
+      "model": "assets/models/office-01.glb", "image": "assets/img/office-floor-01-r3-overview.webp",
+      "units": [
+        { "name": "יחידה א׳", "area": "", "facing": "חזית מעוקלת", "status": "" },
+        { "name": "יחידה ב׳", "area": "", "facing": "אגף מערבי", "status": "" },
+        { "name": "קומה שלמה", "area": "", "facing": "כל הכיוונים", "status": "" }
+      ]
+    },
+    {
+      "id": "upper-ground", "label": "קרקע עליונה", "kind": "מסחר",
+      "model": "assets/models/upper-ground.glb", "image": "assets/img/upper-ground-full-overview.webp",
+      "units": [
+        { "name": "חנות מערבית", "area": "", "facing": "חזית לרחוב", "status": "" },
+        { "name": "חנות מזרחית", "area": "", "facing": "חזית לרחוב", "status": "" }
+      ]
+    },
+    {
+      "id": "lower-ground", "label": "קרקע תחתונה", "kind": "לובי ומסחר",
+      "model": "assets/models/lower-ground.glb", "image": "assets/img/lower-ground-full-overview.webp",
+      "units": [
+        { "name": "שטח מסחרי", "area": "", "facing": "רחבת הכניסה", "status": "" }
+      ]
+    }
+  ]
+}
