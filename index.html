@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>בית הלר · משרדים ומסחר להשכרה ברחובות</title>
+<meta name="description" content="בית הלר ברחובות: שבע קומות משרדים, מסחר בקומת הרחוב וחניה בבניין. צפו בבניין ובקומות בתלת־ממד ותאמו סיור.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="בית הלר · משרדים להשכרה ברחובות">
+<meta property="og:description" content="שבע קומות משרדים, מרפסות בכל קומה ומסחר ברחוב. סיור בתלת־ממד ותיאום ביקור.">
+<meta property="og:image" content="assets/img/golden-hero.webp">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Heebo-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="בית הלר, לראש העמוד">
+      <span class="brand-mark" aria-hidden="true">ה</span>
+      <span class="brand-text"><strong>בית הלר</strong><small><span data-field="city">רחובות</span> · <span data-field="developer"></span></small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">תפריט</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="ניווט ראשי">
+      <a href="#building">הבניין</a>
+      <a href="#spaces">שטחים להשכרה</a>
+      <a href="#gallery">גלריה</a>
+      <a href="#location">מיקום</a>
+      <a class="btn btn-primary btn-small" href="#contact">תיאום סיור בבניין</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="top" class="hero">
+  <img class="hero-img" src="assets/img/golden-hero.webp" alt="בית הלר בשעת זהב, הדמיה מתוך המודל" width="1920" height="1200" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow-light">משרדים ומסחר להשכרה · <span data-field="city">רחובות</span></p>
+    <h1>המשרד הבא שלכם, עם מרפסת בכל קומה.</h1>
+    <p class="lead">בניין משרדים חדש עם חזית מעוקלת, שבע קומות משרדים, מסחר בקומת הרחוב וחניה תת־קרקעית.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#spaces">לשטחים הפנויים</a>
+      <a class="btn btn-ghost-light" href="#building">סיור בבניין בתלת־ממד</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="הבניין במספרים">
+  <div class="wrap stats-grid">
+    <div><strong>7</strong><span>קומות משרדים</span></div>
+    <div><strong>2</strong><span>חנויות בקומת הרחוב</span></div>
+    <div><strong>4</strong><span>מפלסי חניה</span></div>
+    <div><strong>2</strong><span>מרפסות בכל קומת משרדים</span></div>
+  </div>
+</section>
+
+<section id="building" class="section wrap split">
+  <div class="split-text">
+    <p class="eyebrow">הבניין בתלת־ממד</p>
+    <h2>סובבו, התקרבו, היכנסו לקומה.</h2>
+    <p class="muted">גוררים כדי לסובב, גלגלת או צביטה כדי להתקרב. בוחרים קומה ברשימה למטה, והיא נפתחת כאן מבפנים.</p>
+    <div class="chips" role="group" aria-label="תאורה">
+      <button type="button" class="chip" data-look="day" aria-pressed="true">יום</button>
+      <button type="button" class="chip" data-look="golden" aria-pressed="false">שעת זהב</button>
+      <button type="button" class="chip" data-look="evening" aria-pressed="false">ערב</button>
+    </div>
+    <p class="viewer-label" aria-live="polite">מוצג: <strong id="viewer-title">הבניין כולו</strong></p>
+    <button type="button" id="viewer-building" class="link-button" hidden>חזרה לבניין כולו</button>
+  </div>
+  <div class="viewer" id="viewer">
+    <img class="viewer-poster" src="assets/img/twilight-hero.webp" alt="הבניין בערב, הדמיה מתוך המודל" loading="lazy" width="1920" height="1200">
+    <button type="button" class="viewer-start" id="viewer-start">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      <span>פתיחת הבניין בתלת־ממד</span>
+    </button>
+    <div class="viewer-status" id="viewer-status" role="status" hidden></div>
+    <div class="viewer-tools" hidden>
+      <button type="button" id="viewer-fit" class="tool">התאמת מבט</button>
+    </div>
+  </div>
+</section>
+
+<section id="spaces" class="section wrap">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">שטחים להשכרה</p>
+      <h2>בחרו קומה, ראו מה פנוי.</h2>
+    </div>
+    <span class="badge-sample" id="sample-badge" hidden>נתוני דוגמה עד שיתקבלו נתונים אמיתיים</span>
+  </div>
+  <div class="spaces">
+    <div class="floor-list" role="group" aria-label="בחירת קומה" id="floor-list"></div>
+    <article class="floor-card" aria-live="polite">
+      <img id="floor-image" src="assets/img/office-floor-03-r3-overview.webp" alt="" loading="lazy" width="1900" height="1450">
+      <div class="floor-body">
+        <h3 id="floor-title">קומה 03 · משרדים</h3>
+        <div class="table-box">
+          <table>
+            <thead><tr><th scope="col">יחידה</th><th scope="col">שטח</th><th scope="col">כיוון</th><th scope="col">סטטוס</th><th scope="col"><span class="sr-only">פעולה</span></th></tr></thead>
+            <tbody id="units"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="floor-3d">לראות את הקומה בתלת־ממד</button>
+          <a class="btn btn-outline" href="#contact" id="floor-contact">לקבל פרטים על הקומה</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="gallery" class="section wrap">
+  <h2>איך זה ירגיש מבפנים</h2>
+  <div class="gallery">
+    <figure><img src="assets/img/revision3-office-studio-ai.webp" alt="המחשה של משרד פתוח" loading="lazy" width="1435" height="1096"><figcaption><strong>משרדים</strong> · <span class="muted">המחשה</span></figcaption></figure>
+    <figure><img src="assets/img/upper-east-retail-ai.webp" alt="המחשה של חנות בקומת הרחוב" loading="lazy"><figcaption><strong>מסחר בקומת הרחוב</strong> · <span class="muted">המחשה</span></figcaption></figure>
+    <figure><img src="assets/img/terraces.webp" alt="המרפסות בחזית האחורית, מתוך המודל" loading="lazy" width="1920" height="1200"><figcaption><strong>מרפסות בכל קומה</strong> · <span class="muted">מתוך המודל</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="location" class="band">
+  <div class="wrap split">
+    <div class="split-text">
+      <p class="eyebrow">מיקום</p>
+      <h2><span data-field="address"></span>, <span data-field="city">רחובות</span></h2>
+      <ul class="travel" id="travel"></ul>
+    </div>
+    <div class="map" id="map"><span>[מפה]</span></div>
+  </div>
+</section>
+
+<section id="contact" class="section wrap split">
+  <div class="split-text">
+    <h2>בואו לראות את הבניין.</h2>
+    <p class="muted">השאירו פרטים ונחזור אליכם לתיאום סיור, או דברו איתנו ישירות.</p>
+    <a class="phone" id="phone-link" href="#contact"><span data-field="phone"></span></a>
+  </div>
+  <form class="form" id="lead-form" novalidate>
+    <label>שם מלא<input name="name" type="text" autocomplete="name" required></label>
+    <label>טלפון<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label>מה מחפשים?
+      <select name="type"><option>משרד</option><option>חנות</option><option>קומה שלמה</option></select>
+    </label>
+    <label>שטח משוער
+      <select name="size"><option>עד 150 מ״ר</option><option>150–400 מ״ר</option><option>מעל 400 מ״ר</option><option>עוד לא יודעים</option></select>
+    </label>
+    <label class="full">קומה שמעניינת אתכם<input name="floor" id="form-floor" type="text"></label>
+    <button type="submit" class="btn btn-primary full">שלחו ונחזור אליכם</button>
+    <p class="form-msg full" id="form-msg" role="status"></p>
+  </form>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>בית הלר · <span data-field="city">רחובות</span> · <span data-field="developer"></span></span>
+    <span>ההדמיות להמחשה בלבד. השטחים והתנאים לפי הסכם השכירות.</span>
+  </div>
+</footer>
+
+<a class="whatsapp" id="whatsapp" href="#contact" aria-label="שליחת הודעה בוואטסאפ">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>
+</a>
+</body>
+</html>
