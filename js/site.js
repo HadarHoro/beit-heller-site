@@ -62,6 +62,7 @@ async function ensureViewer() {
   viewerApi = createViewer(viewerBox, { onStatus: setStatus });
   viewerBox.classList.add('live');
   viewerBox.querySelector('.viewer-tools').hidden = false;
+  $('osm-credit').hidden = false;
   const pressed = document.querySelector('.chip[aria-pressed="true"]');
   viewerApi.setLook(pressed?.dataset.look || 'day');
   return viewerApi;
@@ -71,7 +72,7 @@ async function showInViewer(url, title, opts) {
   const api = await ensureViewer();
   $('viewer-title').textContent = title;
   $('viewer-building').hidden = url === BUILDING.url;
-  return api.show(url, opts);
+  return api.show(url, { ...opts, building: url === BUILDING.url });
 }
 
 $('viewer-start').addEventListener('click', () => showInViewer(BUILDING.url, BUILDING.title));
